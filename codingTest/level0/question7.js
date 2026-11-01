@@ -1,4 +1,62 @@
 /*
+문제 설명
+주차장의 요금표와 차량이 들어오고(입차) 나간(출차) 기록이 주어졌을 때, 차량별로 주차 요금을 계산하려고 합니다. 
+https://school.programmers.co.kr/learn/courses/30/lessons/92341
+*/
+
+function solution(fees, records) {
+    var answer = new Set([]);
+    let record = {};
+    
+    for(r of records){
+        const carNum = r.slice(6,10)
+        const carState = r.slice(11);
+        const carTime = Number(r.slice(0,2))*60+Number(r.slice(3,5));
+        const totalTime = record[carNum]?.time||0;
+        answer.add(carNum);
+        
+        if(carState==='IN'){
+            record[carNum] = {
+                time: totalTime,
+                inTime: carTime,
+            }
+        }else{
+            const outTotalTime = totalTime+carTime-record[carNum].inTime
+            record[carNum] = {
+                time: outTotalTime,
+                inTime: null,
+            }
+        }
+    }
+    
+    answer = [...answer].sort((a,b)=> a-b);
+    for(rKey in record){
+        if(record[rKey].inTime!==null){
+            const outTotalTime = (record[rKey].time||0)+1439-record[rKey].inTime;
+    
+            record[rKey] = {
+                time: outTotalTime,
+                inTime: null,
+            }
+        }
+        
+        for(index in answer){
+            if(answer[index]===rKey){
+                const defaultTime = record[rKey].time-fees[0]
+                if(defaultTime>0){
+                    answer[index]=fees[1]+Math.ceil(defaultTime/fees[2])*fees[3];
+                }else{
+                    answer[index]=fees[1];
+                }
+            }
+        }
+        
+    }
+    
+    return answer;
+}
+
+/*
 N진수 게임
 튜브가 활동하는 코딩 동아리에서는 전통적으로 해오는 게임이 있다. 이 게임은 여러 사람이 둥글게 앉아서 숫자를 하나씩 차례대로 말하는 게임인데, 규칙은 다음과 같다.
 
