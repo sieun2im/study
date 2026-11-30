@@ -1,3 +1,25 @@
+/*
+Leo는 카펫을 사러 갔다가 아래 그림과 같이 중앙에는 노란색으로 칠해져 있고 테두리 1줄은 갈색으로 칠해져 있는 격자 모양 카펫을 봤습니다.
+
+carpet.png
+
+Leo는 집으로 돌아와서 아까 본 카펫의 노란색과 갈색으로 색칠된 격자의 개수는 기억했지만, 전체 카펫의 크기는 기억하지 못했습니다.
+
+Leo가 본 카펫에서 갈색 격자의 수 brown, 노란색 격자의 수 yellow가 매개변수로 주어질 때 카펫의 가로, 세로 크기를 순서대로 배열에 담아 return 하도록 solution 함수를 작성해주세요.
+*/
+function solution(brown, yellow) {
+    const total = brown + yellow;
+
+    for (let height = 3; height <= Math.sqrt(total); height++) {
+        if (total % height !== 0) continue;
+
+        const width = total / height;
+
+        if ((width - 2) * (height - 2) === yellow) {
+            return [width, height];
+        }
+    }
+}
 
 /*
 피보나치 수는 F(0) = 0, F(1) = 1일 때, 1 이상의 n에 대하여 F(n) = F(n-1) + F(n-2) 가 적용되는 수 입니다.
