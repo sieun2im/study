@@ -1,3 +1,44 @@
+/*
+2016년 1월 1일은 금요일입니다. 2016년 a월 b일은 무슨 요일일까요? 두 수 a ,b를 입력받아 2016년 a월 b일이 무슨 요일인지 리턴하는 함수, solution을 완성하세요. 요일의 이름은 일요일부터 토요일까지 각각 SUN,MON,TUE,WED,THU,FRI,SAT
+
+입니다. 예를 들어 a=5, b=24라면 5월 24일은 화요일이므로 문자열 "TUE"를 반환하세요.*/
+
+function solution(a, b) {
+    var answer = '';
+    let sum = 0;
+    const days = ['FRI', 'SAT', 'SUN', 'MON', 'TUE', 'WED', 'THU'];
+
+    for (let i = 1; i < a; i++) {
+        switch (i) {
+            case 1:
+            case 3:
+            case 5:
+            case 7:
+            case 8:
+            case 10:
+            case 12:
+                sum += 31;
+                break;
+
+            case 4:
+            case 6:
+            case 9:
+            case 11:
+                sum += 30;
+                break;
+
+            case 2:
+                sum += 29;
+                break;
+        }
+    }
+
+    sum += b - 1;
+    answer = days[sum % 7];
+
+    return answer;
+}
+
 
 /*
 String형 배열 seoul의 element중 "Kim"의 위치 x를 찾아, "김서방은 x에 있다"는 String을 반환하는 함수, solution을 완성하세요. seoul에 "Kim"은 오직 한 번만 나타나며 잘못된 값이 입력되는 경우는 없습니다.
